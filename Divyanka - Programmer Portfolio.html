@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Divyanka | Programmer Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    box-sizing: border-box;
+    --bg: #0f1117;
+    --surface: #171a23;
+    --border: #2a2f3d;
+    --text: #e6e8ef;
+    --muted: #9aa1b2;
+    --accent: #7c9cff;
+    --accent-2: #5eead4;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f7f8fb;
+      --surface: #ffffff;
+      --border: #e1e4ec;
+      --text: #1a1d26;
+      --muted: #5b6172;
+      --accent: #3b5bdb;
+      --accent-2: #0f9d8a;
+      color-scheme: light;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #f7f8fb;
+    --surface: #ffffff;
+    --border: #e1e4ec;
+    --text: #1a1d26;
+    --muted: #5b6172;
+    --accent: #3b5bdb;
+    --accent-2: #0f9d8a;
+    color-scheme: light;
+  }
+  * { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
+
+  header.nav {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    z-index: 10;
+  }
+  .nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  .logo { font-weight: 700; font-family: "JetBrains Mono", monospace; color: var(--text); }
+  .logo span { color: var(--accent); }
+  .nav ul { list-style: none; display: flex; gap: 1.25rem; font-size: 0.95rem; }
+  .nav ul a { color: var(--muted); }
+  .nav ul a:hover { color: var(--text); text-decoration: none; }
+
+  section { padding: 4.5rem 0; border-bottom: 1px solid var(--border); }
+  section:last-of-type { border-bottom: none; }
+  h2 {
+    font-size: 1.6rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  h2::before {
+    content: "//";
+    font-family: "JetBrains Mono", monospace;
+    color: var(--accent);
+    font-size: 1.1rem;
+  }
+
+  .hero { padding: 6rem 0 5rem; }
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    color: var(--accent-2);
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 3.8rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .hero p.lead { color: var(--muted); font-size: 1.15rem; max-width: 620px; margin-bottom: 2rem; }
+  .btns { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .btn {
+    display: inline-block;
+    padding: 0.65rem 1.2rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: var(--surface);
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+
+  .about p { color: var(--muted); max-width: 680px; margin-bottom: 1rem; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .fact {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+  }
+  .fact strong { display: block; font-size: 1.4rem; color: var(--accent); }
+  .fact span { color: var(--muted); font-size: 0.9rem; }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem;
+  }
+  .skill-card h3 { font-size: 1rem; margin-bottom: 0.6rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.78rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .projects { display: grid; gap: 1.25rem; }
+  .project {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+  .project h3 { font-size: 1.2rem; margin-bottom: 0.4rem; }
+  .project p { color: var(--muted); margin-bottom: 0.9rem; }
+  .project .links { display: flex; gap: 1rem; font-size: 0.9rem; flex-wrap: wrap; }
+
+  .timeline { border-left: 2px solid var(--border); padding-left: 1.25rem; }
+  .job { margin-bottom: 1.75rem; position: relative; }
+  .job::before {
+    content: "";
+    position: absolute;
+    left: -1.66rem;
+    top: 0.45rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .job h3 { font-size: 1.05rem; }
+  .job .meta { font-family: "JetBrains Mono", monospace; font-size: 0.85rem; color: var(--accent-2); margin-bottom: 0.4rem; }
+  .job p { color: var(--muted); }
+
+  .contact p { color: var(--muted); margin-bottom: 1.25rem; max-width: 600px; }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 2rem 0;
+    border-top: 1px solid var(--border);
+    font-family: "JetBrains Mono", monospace;
+  }
+
+  @media (max-width: 640px) {
+    .nav ul { gap: 0.8rem; font-size: 0.85rem; }
+    .hero { padding: 4rem 0 3rem; }
+    section { padding: 3rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="logo">divyanka<span>.dev</span></div>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero wrap">
+    <p class="eyebrow">&gt; hello, world_</p>
+    <h1>Hi, I'm Divyanka.<br>I build software.</h1>
+    <p class="lead">Software developer focused on clean, maintainable code and useful products. I enjoy turning complex problems into simple, fast, and reliable solutions.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">View my work</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap about">
+      <h2>About me</h2>
+      <p>I'm a programmer who likes working across the stack, from backend logic and databases to interfaces people actually enjoy using. I care about readable code, good testing habits, and learning in public.</p>
+      <p>When I'm not coding, I'm exploring new tools, contributing to open source, and experimenting with side projects.</p>
+      <div class="facts">
+        <div class="fact"><strong>3+</strong><span>Years coding</span></div>
+        <div class="fact"><strong>15+</strong><span>Projects shipped</span></div>
+        <div class="fact"><strong>5+</strong><span>Languages used</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="skill-card">
+          <h3>Languages</h3>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">Java</span><span class="tag">C++</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Frontend</h3>
+          <div class="tags">
+            <span class="tag">React</span><span class="tag">HTML/CSS</span><span class="tag">Tailwind</span><span class="tag">Responsive design</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Backend &amp; Data</h3>
+          <div class="tags">
+            <span class="tag">Node.js</span><span class="tag">Django</span><span class="tag">REST APIs</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Tools</h3>
+          <div class="tags">
+            <span class="tag">Git</span><span class="tag">Docker</span><span class="tag">Linux</span><span class="tag">VS Code</span><span class="tag">CI/CD</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="projects">
+        <article class="project">
+          <h3>Task Manager App</h3>
+          <p>A full-stack task management app with user authentication, drag-and-drop boards, and real-time updates across devices.</p>
+          <div class="tags" style="margin-bottom:0.9rem">
+            <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span>
+          </div>
+          <div class="links">
+            <a href="#">Live demo</a>
+            <a href="#">Source code</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <h3>Weather Dashboard</h3>
+          <p>A responsive dashboard that pulls live forecast data from a public API and presents hourly and weekly trends with interactive charts.</p>
+          <div class="tags" style="margin-bottom:0.9rem">
+            <span class="tag">JavaScript</span><span class="tag">Chart.js</span><span class="tag">REST API</span>
+          </div>
+          <div class="links">
+            <a href="#">Live demo</a>
+            <a href="#">Source code</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <h3>Data Analysis Pipeline</h3>
+          <p>A Python pipeline that cleans, transforms, and visualizes large CSV datasets, automating a report that used to take hours each week.</p>
+          <div class="tags" style="margin-bottom:0.9rem">
+            <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span>
+          </div>
+          <div class="links">
+            <a href="#">Source code</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <div class="timeline">
+        <div class="job">
+          <div class="meta">2024 – Present</div>
+          <h3>Software Developer</h3>
+          <p>Building and maintaining web applications, writing automated tests, and collaborating with designers to ship features on a regular cycle.</p>
+        </div>
+        <div class="job">
+          <div class="meta">2022 – 2024</div>
+          <h3>Junior Developer</h3>
+          <p>Developed internal tools and REST APIs, fixed production bugs, and improved page load performance across several products.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact">
+      <h2>Contact</h2>
+      <p>I'm open to freelance work, collaborations, and full-time opportunities. Let's build something great together.</p>
+      <div class="contact-links">
+        <a class="btn primary" href="mailto:divyanka@example.com">Email me</a>
+        <a class="btn" href="https://github.com/">GitHub</a>
+        <a class="btn" href="https://linkedin.com/">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 Divyanka. Built with HTML &amp; CSS.</p>
+</footer>
+
+</body>
+</html>
